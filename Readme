@@ -1,9 +1,10 @@
-SELECT
-    THEME_CD,
-    CD_YOMIKAE_RENBAN,
-    YOMIKAEGO_CD_CHI_1,
-    YOMIKAEGO_CD_CHI_1_JPNM
-FROM MAIN_L.SILVER.T456SMOE010
-WHERE THEME_CD = 'KMKREF'
-  AND YOMIKAEGO_CD_CHI_1 = '3090'
-ORDER BY TO_NUMBER(CD_YOMIKAE_RENBAN);
+【影響有無】
+現行データへの影響なし（潜在影響あり）
+
+【調査結果】
+コード読替連番の降順でソートし、勘定科目コードごとに先頭の1件を取得している。
+
+現行データでは、勘定科目コード「3090」において、文字列ソートと数値ソートで取得されるレコードが異なるが、取得対象項目の値がすべて同一であるため、検索結果への影響はない。
+
+【対応方針】
+今後のデータ追加・変更による影響を考慮し、数値ソートへの修正を推奨する。
