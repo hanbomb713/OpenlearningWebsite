@@ -1,39 +1,6 @@
-SELECT
-    KIJUN_YMD,
-    HOJIN_NO,
-    NAYOSE_HOJIN_NO,
-    TOP_CO_HOJIN_NO,
-    OYA_CO_HOJIN_NO,
-    SHUKAN_TEMBAN,
-    RONRI_SAKUJO_FLG
-FROM MAIN_H.SILVER_4.T456SMDD010
-WHERE KIJUN_YMD = '20260902'
-  AND HOJIN_NO IN (
-      '950001',
-      '989001',
-      '989002',
-      '989003',
-      '989004'
-  )
-ORDER BY HOJIN_NO;
+Session Stateを使用してセレクトボックスの選択値を設定した後、Tabキー押下によりフォーカスを移動した際に、選択値を変更していないにもかかわらず、セレクトボックスの表示が先頭の選択肢（「なし」）に戻ってしまうため。
 
+② 根本原因
 
-
-SELECT
-    KIJUN_YMD,
-    HOJIN_NO,
-    MEIGI_NO,
-    LEFT(MEIGI_NO, 7) AS DISPLAY_MEIGI_NO,
-    TOSHI_CD,
-    KANRI_TEMBAN,
-    RONRI_SAKUJO_FLG
-FROM MAIN_H.SILVER_4.T456SMDD020
-WHERE KIJUN_YMD = '20260902'
-  AND HOJIN_NO IN (
-      '950001',
-      '989001',
-      '989002',
-      '989003',
-      '989004'
-  )
-ORDER BY HOJIN_NO;
+本システムで使用しているStreamlit（Ver.1.52）において、Session State経由で設定されたセレクトボックスの選択値が正しく初期化されず、フォーカス移動時に画面表示と内部保持値との間に不整合が発生する既知の不具合が存在するため。
+なお、本不具合はStreamlit Ver.1.53.0にて修正済みである。（GitHub Issue #13435）
