@@ -1,3 +1,17 @@
-# IME入力による左右の引用符を半角に統一する
-value = value.replace("“", '"').replace("”", '"')
-value = value.replace("‘", "'").replace("’", "'")
+# 半角スペース → 全角スペース
+elif ch == " ":
+    result.append("\u3000")
+
+# ダブルクォーテーション → 右ダブルクォーテーション
+elif ch in ('"', '＂'):
+    result.append("”")
+
+# シングルクォーテーション → 右シングルクォーテーション
+elif ch in ("'", "＇"):
+    result.append("’")
+
+# ASCII文字 → 全角文字
+elif 0x21 <= code <= 0x7E:
+    result.append(chr(code + 0xFEE0))
+else:
+    result.append(ch)
