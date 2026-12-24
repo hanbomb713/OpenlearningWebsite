@@ -1,15 +1,3 @@
-SELECT
-    KIJUN_YMD,
-    HOJIN_NO,
-    MEIGI_NO,
-    TOSHI_CD,
-    KANRI_TEMBAN,
-    RONRI_SAKUJO_FLG
-FROM MAIN_H.SILVER_4.T456SMDD020
-WHERE HOJIN_NO = '989004'
-ORDER BY KIJUN_YMD DESC;
+# IME入力による左右ダブルクォーテーションを半角に統一する
 
-
-SELECT MAX(KIJUN_YMD)
-FROM MAIN_H.SILVER_4.T456SMDD020
-WHERE KIJUN_YMD <= '20260902';
+    value = value.replace("“", '"').replace("”", '"')
