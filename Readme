@@ -1,10 +1,15 @@
-【影響有無】
-現行データへの影響なし（潜在影響あり）
+SELECT
+    KIJUN_YMD,
+    HOJIN_NO,
+    NAYOSE_HOJIN_NO,
+    TOP_CO_HOJIN_NO,
+    OYA_CO_HOJIN_NO,
+    RONRI_SAKUJO_FLG
+FROM MAIN_H.SILVER_4.T456SMDD010
+WHERE NAYOSE_HOJIN_NO = '989004'
+ORDER BY KIJUN_YMD DESC;
 
-【調査結果】
-コード読替連番の降順でソートし、勘定科目コードごとに先頭の1件を取得している。
 
-現行データでは、勘定科目コード「3090」において、文字列ソートと数値ソートで取得されるレコードが異なるが、取得対象項目の値がすべて同一であるため、検索結果への影響はない。
-
-【対応方針】
-今後のデータ追加・変更による影響を考慮し、数値ソートへの修正を推奨する。
+SELECT MAX(KIJUN_YMD)
+FROM MAIN_H.SILVER_4.T456SMDD010
+WHERE KIJUN_YMD <= TO_CHAR(CURRENT_DATE(), 'YYYYMMDD');
