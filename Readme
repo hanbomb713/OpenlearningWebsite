@@ -1,3 +1,36 @@
-# IME入力による左右ダブルクォーテーションを半角に統一する
+SELECT
+    KIJUN_YMD,
+    HOJIN_NO,
+    NAYOSE_HOJIN_NO,
+    TOP_CO_HOJIN_NO,
+    OYA_CO_HOJIN_NO,
+    SHUKAN_TEMBAN,
+    RONRI_SAKUJO_FLG
+FROM MAIN_H.SILVER_4.T456SMDD010
+WHERE HOJIN_NO IN (
+    '950001',
+    '989001',
+    '989002',
+    '989003',
+    '989004',
+    '989005',
+    '989006',
+    '989007',
+    '989008'
+)
+ORDER BY HOJIN_NO, KIJUN_YMD DESC;
 
-    value = value.replace("“", '"').replace("”", '"')
+
+
+
+
+SELECT
+    KIJUN_YMD,
+    HOJIN_NO,
+    MEIGI_NO,
+    TOSHI_CD,
+    KANRI_TEMBAN,
+    RONRI_SAKUJO_FLG
+FROM MAIN_H.SILVER_4.T456SMDD020
+WHERE MEIGI_NO LIKE '123456789%'
+ORDER BY HOJIN_NO, KIJUN_YMD DESC;
