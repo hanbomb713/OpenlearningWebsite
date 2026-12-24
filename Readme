@@ -1,17 +1,20 @@
-# 半角スペース → 全角スペース
-elif ch == " ":
-    result.append("\u3000")
+BEGIN TRANSACTION;
 
-# ダブルクォーテーション → 右ダブルクォーテーション
-elif ch in ('"', '＂'):
-    result.append("”")
-
-# シングルクォーテーション → 右シングルクォーテーション
-elif ch in ("'", "＇"):
-    result.append("’")
-
-# ASCII文字 → 全角文字
-elif 0x21 <= code <= 0x7E:
-    result.append(chr(code + 0xFEE0))
-else:
-    result.append(ch)
+UPDATE MAIN_H.SILVER_4.T456SMDD020
+SET MEIGI_NO = CASE HOJIN_NO
+    WHEN '989001' THEN '1214567891'
+    WHEN '989002' THEN '1224567892'
+    WHEN '989003' THEN '1239567893'
+    WHEN '989004' THEN '1244567894'
+    ELSE MEIGI_NO
+END
+WHERE KIJUN_YMD = '20260902'
+  AND HOJIN_NO IN (
+      '989001',
+      '989002',
+      '989003',
+      '989004'
+  )
+  AND MEIGI_NO LIKE '123456789%'
+  AND TOSHI_CD = '00'
+  AND RONRI_SAKUJO_FLG = '0';
